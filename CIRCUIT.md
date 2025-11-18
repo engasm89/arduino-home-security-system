@@ -8,16 +8,19 @@
 
 - PIR `OUT -> GPIO27`, `VCC -> 5V/3V3`, `GND -> GND`.
 - Buzzer `+ -> GPIO14` (with driver/transistor if needed), `- -> GND`.
+- Status LED `-> GPIO2` with 220Ω resistor to GND.
 
 ## Diagram (ASCII)
 
 ```
  PIR ---- GPIO27     ESP32 DevKit     GPIO14 ---- Buzzer (+)
-  VCC --- 3V3/5V                      GND   ---- Buzzer (-)
-  GND --- GND
+ VCC --- 3V3/5V                      GND   ---- Buzzer (-)
+ GND --- GND
+ GPIO2 ->[220Ω]-> LED -> GND
 ```
 
-## Purchase With Discount
+## Notes
 
-Build an end-to-end security system at a discounted price — enroll via the link.
+- Use a transistor driver for the buzzer if current exceeds GPIO limits.
+- Mount PIR away from direct sunlight or vents to reduce false triggers.
 
